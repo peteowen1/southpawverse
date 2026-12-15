@@ -1,0 +1,38 @@
+# Data, trained models, raw videos, and caches stay out of git (published via GitHub Releases / Drive)
+southpawdata/*.parquet
+southpawdata/*.duckdb
+southpawdata/*.csv
+southpawdata/*.jsonl
+southpawdata/frames/
+southpawdata/thumbs/
+southpawdata/videos/
+!southpawdata/README.md
+raw_cache/
+tmp_videos/
+*.mp4
+*.mkv
+*.webm
+*.parquet
+*.duckdb
+*.rds
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+southpaw.Rcheck/
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db
