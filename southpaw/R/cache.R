@@ -43,14 +43,38 @@ clear_southpaw_cache <- function() {
   dir_path <- southpaw_data_dir(data_dir)
   local_path <- file.path(dir_path, filename)
   if (!file.exists(local_path)) {
-    if (!requireNamespace("piggyback", quietly = TRUE)) {
-      cli::cli_abort(c(
-        "File {.file {local_path}} not found locally.",
-        "i" = "Run {.code python scripts/sync_from_forensics.py} or install {.pkg piggyback} to fetch from GitHub Releases ({repo}@{tag})."
-      ))
-    }
     if (!dir.exists(dir_path)) dir.create(dir_path, recursive = TRUE)
-    piggyback::pb_download(file = filename, repo = repo, tag = tag, dest = dir_path)
+    url <- sprintf("https://github.com/%s/releases/download/%s/%s", repo, tag, filename)
+    dl_ok <- tryCatch({
+      suppressWarnings(utils::download.file(url, destfile = local_path, mode = "wb", quiet = TRUE))
+      file.exists(local_path) && file.info(local_path)$size > 1000
+    }, error = function(e) FALSE)
+    if (!isTRUE(dl_ok) && nzchar(Sys.which("gh"))) {
+      dl_ok <- tryCatch({
+        status <- system2(
+          "gh",
+          c("release", "download", tag, "-R", repo, "-p", filename, "-D", dir_path, "--clobber"),
+          stdout = FALSE, stderr = FALSE
+        )
+        identical(status, 0L) && file.exists(local_path) && file.info(local_path)$size > 1000
+      }, error = function(e) FALSE)
+    }
+    if (!isTRUE(dl_ok) && nzchar(Sys.which("curl"))) {
+      dl_ok <- tryCatch({
+        status <- system2("curl", c("-fsSL", url, "-o", local_path), stdout = FALSE, stderr = FALSE)
+        identical(status, 0L) && file.exists(local_path) && file.info(local_path)$size > 1000
+      }, error = function(e) FALSE)
+    }
+    if (!isTRUE(dl_ok)) {
+      if (file.exists(local_path)) unlink(local_path)
+      if (!requireNamespace("piggyback", quietly = TRUE)) {
+        cli::cli_abort(c(
+          "Could not download {.file {filename}} from {.url {url}}.",
+          "i" = "Run {.code python scripts/sync_from_forensics.py} or install {.pkg piggyback}."
+        ))
+      }
+      piggyback::pb_download(file = filename, repo = repo, tag = tag, dest = dir_path)
+    }
   }
   tibble::as_tibble(arrow::read_parquet(local_path))
 }
