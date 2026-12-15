@@ -1,7 +1,7 @@
 # Architecture — southpawverse
 
 ```
-C:\dev\sports-forensics (GPU Turbo Pose + gemini-decision-1 Lab)
+C:\dev\sports-forensics (GPU Turbo Pose + gemini-decision-2 Lab)
         │  scripts/sync_from_forensics.py
         ▼
 southpawdata/  (Zstd Parquet: cv_bouts.parquet, cv_segments.parquet, fighter_ratings.parquet)

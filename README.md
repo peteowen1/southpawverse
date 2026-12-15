@@ -4,7 +4,7 @@ Boxing analytics, fighter ratings, and **101-year broadcast computer-vision biom
 
 Built as a **hybrid single-repo** combining:
 - **`southpaw/` (R package):** Clean `piggyback` + `arrow` Parquet loaders (`load_cv_bouts()`, `load_cv_segments()`, `load_fighter_cv_profiles()`), fighter Elo/Glicko ratings, and tidyverse analysis helpers.
-- **`src/southpaw_py/` + `scripts/` (Python):** Local RTX 5070 GPU pose biomechanics ingestion, `gemini-decision-1` multimodal QA/tactical tagging, CompuBox calibration, and GitHub Release publishing.
+- **`src/southpaw_py/` + `scripts/` (Python):** Local RTX 5070 GPU pose biomechanics ingestion, `gemini-decision-2` multimodal QA/tactical tagging, CompuBox calibration, and GitHub Release publishing.
 - **`southpawdata/`:** Local Parquet lake (gitignored; synced via GitHub Releases & Google Drive `fptpost@gmail.com`).
 
 ## Quick Start
