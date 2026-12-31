@@ -1,4 +1,4 @@
-# southpawverse
+# southpawverse <img src="man/figures/logo.png" align="right" height="139" alt="southpaw hex logo" />
 
 Boxing analytics, fighter ratings, and **101-year broadcast computer-vision biomechanics** (`1920–2025`, `1,053+` full championship and archival bouts, `12,484` round segments, `17.88M` analyzed frames).
 
